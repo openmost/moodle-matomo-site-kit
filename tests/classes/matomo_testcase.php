@@ -60,7 +60,7 @@ abstract class matomo_testcase extends \advanced_testcase {
     /**
      * Prepares the answers of Matomo, in order.
      *
-     * @param array $answers Arrays are sent as JSON, exceptions are thrown.
+     * @param mixed ...$answers Arrays are sent as JSON, exceptions are thrown.
      */
     protected function matomo_answers(...$answers): void {
         $stack = HandlerStack::create(new MockHandler(array_map(
