@@ -1,0 +1,50 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_matomositekit/setting_dimensions_row
+
+    A custom dimension and the value that it receives.
+
+    Example context (json):
+    {
+        "name": "s_local_matomositekit_dimensions",
+        "index": 0,
+        "id": "1",
+        "selectclass": "form-select",
+        "options": [{"value": "course_shortname", "label": "Course short name", "selected": true}]
+    }
+}}
+<tr data-region="dimension">
+    <td>
+        <input type="text" inputmode="numeric" class="form-control" size="4" name="{{name}}[{{index}}][id]" value="{{id}}"
+            aria-label="{{#str}}dimensions_id, local_matomositekit{{/str}}">
+    </td>
+    <td>
+        <select class="{{selectclass}}" name="{{name}}[{{index}}][key]"
+            aria-label="{{#str}}dimensions_value, local_matomositekit{{/str}}">
+            <option value="">{{#str}}choosedots{{/str}}</option>
+            {{#options}}
+                <option value="{{value}}" {{#selected}}selected{{/selected}}>{{label}}</option>
+            {{/options}}
+        </select>
+    </td>
+    <td>
+        <button type="button" class="btn btn-icon" data-action="remove" title="{{#str}}delete{{/str}}">
+            {{#pix}}t/delete, core, {{#str}}delete{{/str}}{{/pix}}
+        </button>
+    </td>
+</tr>
