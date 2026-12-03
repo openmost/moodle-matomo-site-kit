@@ -32,6 +32,18 @@ final class server_tracker_test extends tests\matomo_testcase {
     public function test_user_agents(): void {
         $chatgpt = 'Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; ChatGPT-User/1.0; +https://openai.com/bot';
         $this->assertTrue(server_tracker::is_chatbot($chatgpt));
+        $chatbots = [
+            'ChatGPT-User', 'MistralAI-User', 'Gemini-Deep-Research', 'Claude-User', 'Perplexity-User',
+            'Google-GeminiNotebook', 'Google-NotebookLM',
+        ];
+        foreach ($chatbots as $name) {
+            $this->assertTrue(server_tracker::is_chatbot("Mozilla/5.0 (compatible; $name/1.0)"), $name);
+        }
+        // Matomo does not store these agents, and they are not people either.
+        foreach (['GPTBot', 'GoogleAgent-Mariner', 'Google-Extended', 'Google-CloudVertexBot', 'Devin', 'NovaAct'] as $name) {
+            $this->assertFalse(server_tracker::is_chatbot("Mozilla/5.0 (compatible; $name/1.0)"), $name);
+            $this->assertFalse(server_tracker::is_visitor("Mozilla/5.0 (compatible; $name/1.0)"), $name);
+        }
         $this->assertFalse(server_tracker::is_chatbot('Mozilla/5.0 (compatible; Googlebot/2.1)'));
         $this->assertFalse(server_tracker::is_visitor('Mozilla/5.0 (compatible; Googlebot/2.1)'));
         $this->assertFalse(server_tracker::is_visitor(''));

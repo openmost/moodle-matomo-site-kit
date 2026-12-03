@@ -59,13 +59,12 @@ jobs:
         env:
           DB: ${{ matrix.database }}
           MOODLE_BRANCH: ${{ matrix.moodle }}
+          # A table row is only valid inside its table, which setting_dimensions.mustache checks.
+          MUSTACHE_IGNORE_NAMES: setting_dimensions_row.mustache
       - run: moodle-plugin-ci phplint
       - run: moodle-plugin-ci phpcs --max-warnings 0
       - run: moodle-plugin-ci phpdoc --max-warnings 0
       - run: moodle-plugin-ci validate
       - run: moodle-plugin-ci savepoints
       - run: moodle-plugin-ci mustache
-        env:
-          # A table row is only valid inside its table, which setting_dimensions.mustache checks.
-          MUSTACHE_IGNORE_NAMES: setting_dimensions_row.mustache
       - run: moodle-plugin-ci phpunit

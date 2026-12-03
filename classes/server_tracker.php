@@ -24,20 +24,15 @@ namespace local_matomositekit;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class server_tracker {
-    /** @var string[] User agents, the list of the Matomo PHP tracker and its FAQ. */
+    /** @var string[] User agents of BotDetector in Matomo, which discards any other agent. */
     protected const CHATBOTS = [
-        'GPTBot',
         'ChatGPT-User',
         'MistralAI-User',
         'Gemini-Deep-Research',
         'Claude-User',
         'Perplexity-User',
-        'GoogleAgent',
+        'Google-GeminiNotebook',
         'Google-NotebookLM',
-        'Devin',
-        'NovaAct',
-        'Google-Extended',
-        'Google-CloudVertexBot',
     ];
 
     /**
@@ -67,7 +62,10 @@ class server_tracker {
     public static function is_visitor(string $useragent): bool {
         $purpose = ($_SERVER['HTTP_SEC_PURPOSE'] ?? '') . ($_SERVER['HTTP_PURPOSE'] ?? '');
         return $useragent !== ''
-            && !preg_match('/(?<!cu)bot|crawl|spider|slurp|curl|wget|python|java\/|monitor/i', $useragent)
+            && !preg_match(
+                '/(?<!cu)bot|crawl|spider|slurp|curl|wget|python|java\/|monitor|googleagent|google-extended|devin\/|novaact/i',
+                $useragent
+            )
             && stripos($purpose, 'prefetch') === false;
     }
 
