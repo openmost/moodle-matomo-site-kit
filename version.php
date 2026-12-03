@@ -25,8 +25,8 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'local_matomositekit';
-$plugin->version = 2026120303;
-$plugin->release = '1.0.0-beta1';
+$plugin->version = 2026120304;
+$plugin->release = '1.0.0';
 $plugin->requires = 2024100700;
 $plugin->supported = [405, 503];
-$plugin->maturity = MATURITY_BETA;
+$plugin->maturity = MATURITY_STABLE;

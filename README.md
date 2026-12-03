@@ -1,4 +1,4 @@
-# Matomo Site Kit for Moodle
+# Matomo Site Kit
 
 Matomo Site Kit connects Moodle to Matomo On-Premise or Matomo Cloud. Enter the
 URL of your instance, choose a tracking method, and the site is measured: courses,
@@ -64,7 +64,8 @@ activities, enrolments, completions, payments, searches and AI chatbots.
 
 **Languages**: English, Arabic, Brazilian Portuguese, Chinese (simplified and
 traditional), Dutch, French, German, Italian, Japanese, Polish, Portuguese and
-Spanish.
+Spanish. The package of Moodle Marketplace only holds English, as its rules ask, the
+one of the GitHub releases holds them all.
 
 ## Requirements
 
@@ -73,10 +74,10 @@ Spanish.
 
 ## Installation
 
-1. Copy the plugin to `local/matomositekit` (`public/local/matomositekit` from
-   Moodle 5.1), or upload its ZIP file in Site administration > Plugins >
-   Install plugins. With a ZIP file downloaded from GitHub, click **Show more**
-   and enter `matomositekit` in **Rename the root directory**.
+1. Download `local_matomositekit.zip` from the
+   [last release](https://github.com/openmost/moodle-matomo-site-kit/releases/latest)
+   and upload it in Site administration > Plugins > Install plugins. You can also copy
+   the code to `local/matomositekit` (`public/local/matomositekit` from Moodle 5.1).
 2. Open Site administration > Notifications to finish the installation.
 
 If the Web Analytics plugin (`tool_webanalytics`) has a Matomo tracker, its URL
