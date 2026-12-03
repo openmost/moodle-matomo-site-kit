@@ -75,7 +75,8 @@ Spanish.
 
 1. Copy the plugin to `local/matomositekit` (`public/local/matomositekit` from
    Moodle 5.1), or upload its ZIP file in Site administration > Plugins >
-   Install plugins.
+   Install plugins. With a ZIP file downloaded from GitHub, click **Show more**
+   and enter `matomositekit` in **Rename the root directory**.
 2. Open Site administration > Notifications to finish the installation.
 
 If the Web Analytics plugin (`tool_webanalytics`) has a Matomo tracker, its URL

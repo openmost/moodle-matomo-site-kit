@@ -65,4 +65,7 @@ jobs:
       - run: moodle-plugin-ci validate
       - run: moodle-plugin-ci savepoints
       - run: moodle-plugin-ci mustache
+        env:
+          # A table row is only valid inside its table, which setting_dimensions.mustache checks.
+          MUSTACHE_IGNORE_NAMES: setting_dimensions_row.mustache
       - run: moodle-plugin-ci phpunit
