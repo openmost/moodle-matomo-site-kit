@@ -56,6 +56,8 @@ final class config_test extends tests\matomo_testcase {
             'older cloud' => ['http://example.innocraft.cloud', 'https://example.innocraft.cloud'],
             'older cloud script' => ['//cdn.innocraft.cloud/example.innocraft.cloud/matomo.js', 'https://example.innocraft.cloud'],
             'older cloud, new network' => ['https://cdn.matomo.cloud/a.innocraft.cloud/matomo.js', 'https://a.innocraft.cloud'],
+            'custom domain' => ['https://cdn.matomo.cloud/stats.example.com/container_aBcD1234.js', 'https://stats.example.com'],
+            'custom domain, older network' => ['//cdn.innocraft.cloud/stats.example.com/matomo.js', 'https://stats.example.com'],
             'not cloud' => ['http://example.matomo.cloud.example.com', 'http://example.matomo.cloud.example.com'],
         ];
     }

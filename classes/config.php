@@ -201,9 +201,11 @@ class config {
             $value = 'https://' . ltrim($value, '/');
         }
         $value = preg_replace('/[?\#].*$/', '', $value);
+        // The network of Matomo Cloud has the domain of the account in its path, sometimes a custom one.
+        $network = '#^https?://cdn\.(?:matomo|innocraft)\.cloud/([a-z0-9-]+(?:\.[a-z0-9-]+)+)(?:/.*)?$#i';
+        $value = preg_replace($network, 'https://$1', $value);
         // Matomo Cloud is always the root of its domain, over HTTPS.
-        $cloud = '#^https?://(?:cdn\.(?:matomo|innocraft)\.cloud/)?([a-z0-9-]+\.(?:matomo|innocraft)\.cloud)(?:[/:].*)?$#i';
-        $value = preg_replace($cloud, 'https://$1', $value);
+        $value = preg_replace('#^https?://([a-z0-9-]+\.(?:matomo|innocraft)\.cloud)(?:[/:].*)?$#i', 'https://$1', $value);
         $value = preg_replace('#/(index\.php|matomo\.php|matomo\.js|piwik\.php|piwik\.js|js/container_[^/]*)$#i', '', $value);
         return rtrim($value, '/');
     }
