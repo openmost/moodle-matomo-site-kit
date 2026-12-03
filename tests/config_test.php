@@ -50,6 +50,13 @@ final class config_test extends tests\matomo_testcase {
             'report' => ['https://example.com/stats/index.php?module=CoreHome#x', 'https://example.com/stats'],
             'container' => ['https://example.com/js/container_aBcD1234.js', 'https://example.com'],
             'cloud' => ['https://cdn.matomo.cloud/example.matomo.cloud/container_aBcD1234.js', 'https://example.matomo.cloud'],
+            'cloud http' => ['http://example.matomo.cloud/', 'https://example.matomo.cloud'],
+            'cloud no scheme' => ['example.matomo.cloud', 'https://example.matomo.cloud'],
+            'cloud report' => ['http://example.matomo.cloud/index.php?module=CoreHome', 'https://example.matomo.cloud'],
+            'older cloud' => ['http://example.innocraft.cloud', 'https://example.innocraft.cloud'],
+            'older cloud script' => ['//cdn.innocraft.cloud/example.innocraft.cloud/matomo.js', 'https://example.innocraft.cloud'],
+            'older cloud, new network' => ['https://cdn.matomo.cloud/a.innocraft.cloud/matomo.js', 'https://a.innocraft.cloud'],
+            'not cloud' => ['http://example.matomo.cloud.example.com', 'http://example.matomo.cloud.example.com'],
         ];
     }
 
@@ -64,6 +71,13 @@ final class config_test extends tests\matomo_testcase {
         $this->assertSame('https://cdn.matomo.cloud/example.matomo.cloud/matomo.js', config::script_url());
         $this->configure(['method' => 'tagmanager']);
         $this->assertSame('https://cdn.matomo.cloud/example.matomo.cloud/container_aBcD1234.js', config::script_url());
+        // An address saved before it was cleaned.
+        $this->configure(['host' => 'http://example.matomo.cloud']);
+        $this->assertSame('https://cdn.matomo.cloud/example.matomo.cloud/container_aBcD1234.js', config::script_url());
+        $this->assertSame('https://example.matomo.cloud/matomo.php', config::tracker_url());
+        $this->configure(['host' => 'http://example.innocraft.cloud']);
+        $this->assertSame('https://cdn.matomo.cloud/example.innocraft.cloud/container_aBcD1234.js', config::script_url());
+        $this->assertSame('https://example.innocraft.cloud/matomo.php', config::tracker_url());
     }
 
     /**

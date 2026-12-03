@@ -52,7 +52,7 @@ class config {
      * @return string
      */
     public static function host(): string {
-        return rtrim(self::get('host'), '/');
+        return self::normalise_host(self::get('host'));
     }
 
     /**
@@ -178,7 +178,7 @@ class config {
      */
     public static function script_url(): string {
         $container = self::uses(self::METHOD_TAG_MANAGER) ? self::container_id() : null;
-        $cloud = preg_match('#^https://([a-z0-9-]+\.matomo\.cloud)$#i', self::host(), $matches) === 1;
+        $cloud = preg_match('#^https://([a-z0-9-]+\.(?:matomo|innocraft)\.cloud)$#i', self::host(), $matches) === 1;
         $base = $cloud ? 'https://cdn.matomo.cloud/' . $matches[1] : self::host();
         if ($container === null) {
             return $base . '/matomo.js';
@@ -201,7 +201,9 @@ class config {
             $value = 'https://' . ltrim($value, '/');
         }
         $value = preg_replace('/[?\#].*$/', '', $value);
-        $value = preg_replace('#^https://cdn\.matomo\.cloud/([a-z0-9-]+\.matomo\.cloud).*$#i', 'https://$1', $value);
+        // Matomo Cloud is always the root of its domain, over HTTPS.
+        $cloud = '#^https?://(?:cdn\.(?:matomo|innocraft)\.cloud/)?([a-z0-9-]+\.(?:matomo|innocraft)\.cloud)(?:[/:].*)?$#i';
+        $value = preg_replace($cloud, 'https://$1', $value);
         $value = preg_replace('#/(index\.php|matomo\.php|matomo\.js|piwik\.php|piwik\.js|js/container_[^/]*)$#i', '', $value);
         return rtrim($value, '/');
     }
