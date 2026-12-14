@@ -44,7 +44,8 @@ if (\local_matomositekit\config::is_active()) {
         // Seconds to wait for a tracker, server-side tracking has none.
         'useCookiesTimeout' => 1,
     ]);
-    echo $OUTPUT->render_from_template('local_matomositekit/optout', ['script' => $script->out(false)]);
+    $PAGE->requires->js_call_amd('local_matomositekit/optout', 'init', [$script->out(false)]);
+    echo $OUTPUT->render_from_template('local_matomositekit/optout', []);
 } else {
     echo $OUTPUT->notification(get_string('checkdisabled', 'local_matomositekit'), 'info', false);
 }

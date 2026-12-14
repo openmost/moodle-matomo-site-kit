@@ -1,5 +1,9 @@
 # Changes
 
+## 1.0.2
+
+- The opt-out page loads the form of Matomo through a JavaScript module.
+
 ## 1.0.1
 
 - Matomo Cloud is recognised by its domain, `matomo.cloud` or `innocraft.cloud`, even when the URL starts with `http://`.

@@ -67,4 +67,5 @@ jobs:
       - run: moodle-plugin-ci validate
       - run: moodle-plugin-ci savepoints
       - run: moodle-plugin-ci mustache
+      - run: moodle-plugin-ci grunt --max-lint-warnings 0
       - run: moodle-plugin-ci phpunit
