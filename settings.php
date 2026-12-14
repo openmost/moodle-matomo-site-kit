@@ -154,6 +154,7 @@ if ($hassiteconfig) {
                 'requireconsent' => $string('consentmode_requireconsent'),
                 'requirecookieconsent' => $string('consentmode_requirecookieconsent'),
                 'disablecookies' => $string('consentmode_disablecookies'),
+                'hybrid' => $string('consentmode_hybrid'),
             ]
         ));
         $policies = [0 => get_string('none')];

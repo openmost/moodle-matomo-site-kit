@@ -56,8 +56,8 @@ activities, enrolments, completions, payments, searches and AI chatbots.
 
 **Privacy**
 
-- Consent modes, link with the site policies of Moodle, opt-out page, Do Not
-  Track, excluded roles and pages.
+- Consent modes, hybrid tracking included, link with the site policies of
+  Moodle, opt-out page, Do Not Track, excluded roles and pages.
 - Grades, answers, messages and names are never sent with an event.
 - Grading pages, profiles, reports, the administration and edit mode are never
   tracked.
@@ -348,6 +348,13 @@ on ecommerce for the site in Matomo.
 - A session opened with "Log in as" is not tracked, nor are pages in edit mode.
 - If a site policy covers Matomo, the answer of each user is applied. The choice
   made on the opt-out page always wins.
+- Hybrid tracking measures every visitor under the CNIL exemption, and consent
+  unlocks the restricted data: campaigns, full referrers, User ID and more. It
+  needs Matomo 6.1 or later, or Matomo Cloud, with the CNIL exemption and hybrid
+  tracking turned on in Administration > Privacy > Compliance, and cookieless
+  tracking not forced. With a site policy, users who accept it are sent with
+  `setConsentGiven`, the others are still measured. With the server method, the
+  requests of users who accept the policy carry `consent=1`.
 - The choice of the consent mode belongs to the site. With Tag Manager, consent is
   set in the container.
 - The plugin implements the Privacy API of Moodle.

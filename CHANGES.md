@@ -1,5 +1,10 @@
 # Changes
 
+## 1.1.0
+
+- Hybrid tracking of Matomo, as a consent mode of the classic code: every visitor is measured under the CNIL exemption, and consent, or the acceptance of the site policy, unlocks the restricted data.
+- With the server method, the requests of users who accept the site policy carry `consent=1`, for hybrid tracking.
+
 ## 1.0.2
 
 - The opt-out page loads the form of Matomo through a JavaScript module.

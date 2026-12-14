@@ -104,6 +104,8 @@ class server_tracker {
             'lang' => $_SERVER['HTTP_ACCEPT_LANGUAGE'] ?? '',
             'cip' => getremoteaddr(''),
             'token_auth' => config::token(),
+            // For the hybrid tracking of Matomo, the restricted data of the visit are kept.
+            'consent' => tracking_policy::policy_consent() === true ? 1 : null,
         ]);
         $page = ['action_name' => $title] + self::dimensions($values);
         if ($search) {

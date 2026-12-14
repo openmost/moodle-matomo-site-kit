@@ -86,6 +86,17 @@ final class snippet_test extends tests\matomo_testcase {
     }
 
     /**
+     * Hybrid tracking measures every visitor, and a site policy unlocks the restricted data.
+     */
+    public function test_classic_hybrid(): void {
+        $this->configure(['method' => 'classic', 'consentmode' => 'hybrid']);
+        $html = hook_callbacks::track($this->page('/', 'site-index'));
+        $this->assertLessThan(strpos($html, 'trackPageView'), strpos($html, 'requireConsentForRestrictedData'));
+        $this->assertStringNotContainsString('["requireConsent"]', $html);
+        $this->assertStringNotContainsString('setConsentGiven', $html);
+    }
+
+    /**
      * Nothing is printed where nothing is tracked.
      */
     public function test_not_tracked(): void {
@@ -140,5 +151,12 @@ final class snippet_test extends tests\matomo_testcase {
         unset($_COOKIE['mtm_consent_removed']);
         $this->assertStringContainsString('requireConsent', $html);
         $this->assertStringNotContainsString('setConsentGiven', $html);
+
+        // With hybrid tracking, the accepted policy unlocks the restricted data instead of the tracking.
+        $this->configure(['method' => 'classic', 'consentmode' => 'hybrid', 'consentpolicy' => $policy->get('policyid')]);
+        $html = hook_callbacks::track($this->page('/my/', 'my-index'));
+        $this->assertStringContainsString('["requireConsentForRestrictedData"]', $html);
+        $this->assertStringContainsString('["setConsentGiven"]', $html);
+        $this->assertStringNotContainsString('["requireConsent"]', $html);
     }
 }

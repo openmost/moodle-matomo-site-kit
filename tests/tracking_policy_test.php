@@ -159,6 +159,7 @@ final class tracking_policy_test extends tests\matomo_testcase {
         \tool_policy\api::accept_policies([$version->get('id')]);
         $this->assertTrue(tracking_policy::policy_consent());
         $this->assertFalse(tracking_policy::objects_to_server_tracking());
+        $this->assertSame(1, server_tracker::visit_requests('T', [], [], null, null, 200)[0]['consent']);
 
         \tool_policy\api::decline_policies([$version->get('id')]);
         $this->assertFalse(tracking_policy::policy_consent());

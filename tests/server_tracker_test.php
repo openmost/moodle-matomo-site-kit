@@ -78,6 +78,7 @@ final class server_tracker_test extends tests\matomo_testcase {
             str_replace('49.0', '49', $requests[2]['ec_items']),
         ]);
         $this->assertSame('secret', $requests[0]['token_auth']);
+        $this->assertArrayNotHasKey('consent', $requests[0]);
     }
 
     /**

@@ -117,7 +117,7 @@ class snippet {
     protected static function consent_commands(): array {
         $mode = config::get('consentmode');
         $policy = tracking_policy::requires_policy();
-        if ($policy && $mode !== 'requirecookieconsent') {
+        if ($policy && !in_array($mode, ['requirecookieconsent', 'hybrid'], true)) {
             $mode = 'requireconsent';
         }
         // Giving the consent would erase the choice made in the opt-out form.
@@ -126,6 +126,8 @@ class snippet {
             'requireconsent' => array_merge([['requireConsent']], $granted ? [['setConsentGiven']] : []),
             'requirecookieconsent' => array_merge([['requireCookieConsent']], $granted ? [['setCookieConsentGiven']] : []),
             'disablecookies' => [['disableCookies']],
+            // Visitors are measured under the CNIL exemption, consent unlocks the restricted data.
+            'hybrid' => array_merge([['requireConsentForRestrictedData']], $granted ? [['setConsentGiven']] : []),
             default => [],
         };
     }
